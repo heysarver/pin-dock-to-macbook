@@ -34,6 +34,13 @@ func currentMouseLocation() -> CGPoint? {
     CGEvent(source: nil)?.location
 }
 
+func isMouseButtonDown() -> Bool {
+    let state = CGEventSourceStateID.combinedSessionState
+    return CGEventSource.buttonState(state, button: .left)
+        || CGEventSource.buttonState(state, button: .right)
+        || CGEventSource.buttonState(state, button: .center)
+}
+
 func log(_ message: String) {
     if config.verbose {
         fputs("[pin-dock-to-macbook] \(message)\n", stderr)
@@ -44,6 +51,12 @@ log("started; guard=\(config.bottomGuardPoints), lift=\(config.liftPoints), inte
 
 while true {
     autoreleasepool {
+        // Let bottom-edge window resizing and dragging pass through untouched.
+        if isMouseButtonDown() {
+            Thread.sleep(forTimeInterval: config.interval)
+            return
+        }
+
         let displays = activeDisplays()
         guard let builtIn = builtInDisplayID(from: displays),
               let location = currentMouseLocation()

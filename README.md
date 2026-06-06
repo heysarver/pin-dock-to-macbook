@@ -4,6 +4,8 @@ This is a tiny local helper for multi-monitor Macs where the Dock jumps to an ex
 
 It does not modify Dock preferences, kill the Dock, disable SIP, or use private APIs. It watches the cursor and nudges it upward if it reaches the bottom few pixels of any non-built-in display. That prevents macOS from seeing the bottom-edge cursor pressure that moves the Dock.
 
+The helper does not move the cursor while a mouse button is held down, so bottom-edge window resizing and dragging can still work normally.
+
 ## Install
 
 ```zsh
@@ -36,4 +38,4 @@ To change these permanently, edit the LaunchAgent created at:
 
 - This targets the built-in MacBook display using `CGDisplayIsBuiltin`.
 - If you run in clamshell mode with the MacBook display off, the helper has no built-in display to protect and does nothing.
-- If you actually need to click or drag exactly on the bottom 3 pixels of an external display, stop the helper or lower `DOCK_PIN_GUARD_POINTS`.
+- If a bottom-edge workflow still feels too sensitive, lower `DOCK_PIN_GUARD_POINTS`.

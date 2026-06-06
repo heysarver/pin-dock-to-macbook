@@ -1,0 +1,4 @@
+bin/
+*.log
+*.err
+.DS_Store

@@ -5,7 +5,6 @@ import Foundation
 struct Config {
     let interval: TimeInterval
     let bottomGuardPoints: CGFloat
-    let liftPoints: CGFloat
     let verbose: Bool
 }
 
@@ -13,7 +12,6 @@ let env = ProcessInfo.processInfo.environment
 let config = Config(
     interval: TimeInterval(env["DOCK_PIN_INTERVAL"] ?? "0.04") ?? 0.04,
     bottomGuardPoints: CGFloat(Double(env["DOCK_PIN_GUARD_POINTS"] ?? "3") ?? 3),
-    liftPoints: CGFloat(Double(env["DOCK_PIN_LIFT_POINTS"] ?? "16") ?? 16),
     verbose: env["DOCK_PIN_VERBOSE"] == "1"
 )
 
@@ -47,7 +45,7 @@ func log(_ message: String) {
     }
 }
 
-log("started; guard=\(config.bottomGuardPoints), lift=\(config.liftPoints), interval=\(config.interval)")
+log("started; guard=\(config.bottomGuardPoints), interval=\(config.interval)")
 
 while true {
     autoreleasepool {
@@ -73,11 +71,11 @@ while true {
             let distanceFromBottom = bottomY - location.y
 
             if distanceFromBottom >= 0 && distanceFromBottom <= config.bottomGuardPoints {
-                let liftedY = max(rect.origin.y, bottomY - config.liftPoints)
-                let lifted = CGPoint(x: location.x, y: liftedY)
-                CGWarpMouseCursorPosition(lifted)
+                let nudgedY = max(rect.origin.y, bottomY - config.bottomGuardPoints - 1)
+                let nudged = CGPoint(x: location.x, y: nudgedY)
+                CGWarpMouseCursorPosition(nudged)
                 CGAssociateMouseAndMouseCursorPosition(boolean_t(1))
-                log("lifted cursor from display \(display) y=\(location.y) to y=\(liftedY)")
+                log("nudged cursor from display \(display) y=\(location.y) to y=\(nudgedY)")
                 break
             }
         }

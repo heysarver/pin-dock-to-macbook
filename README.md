@@ -19,7 +19,6 @@ If macOS prompts for Accessibility permission, grant it to the helper or the app
 The defaults are intentionally small:
 
 - `DOCK_PIN_GUARD_POINTS=3`: bottom-edge band to protect on external displays.
-- `DOCK_PIN_LIFT_POINTS=16`: how far to lift the cursor.
 - `DOCK_PIN_INTERVAL=0.04`: polling interval in seconds.
 
 To change these permanently, edit the LaunchAgent created at:
